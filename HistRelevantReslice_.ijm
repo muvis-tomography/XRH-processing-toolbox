@@ -124,6 +124,11 @@ function CropToWaxManual(){
 	YYYYDDMM = ""+year +""+monthStr+""+dayStr; //print(YYYYDDMM);
 	print("Volume name :",InputVolume); 
 	print("bitDepth : ", bitDepthVolume);
+	
+//............................//
+// get Input volume voxel size //
+//............................//
+	getVoxelSize(voxWidth, voxHeight, voxDepth, voxUnit);
 
 //.............................//
 // create box & get USER value //
@@ -142,6 +147,7 @@ function CropToWaxManual(){
 
 	
 //get ready
+	setVoxelSize(1, 1, 1, "pixel");
 	run("Set Measurements...", "area mean standard modal min centroid center bounding fit feret's integrated median stack redirect=None decimal=7");
 	run("Clear Results");
 	print("===============Reslicing volume to histological-relevant planes===============");
@@ -251,3 +257,7 @@ function CropToWaxManual(){
 		run("Reverse");
 	  	print("User said: "+ReverseStackCheck);
 	}
+	setVoxelSize(voxWidth, voxHeight, voxDepth, voxUnit);
+	selectWindow("Threshold");
+	run("Close");
+	exit("script has ended");
